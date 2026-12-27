@@ -102,11 +102,21 @@ CI runs the API/React tests and production build against a MongoDB service on pu
 
 ## Deployment and demo
 
-There is no public deployment or demo link yet. For a deployment, provision MongoDB Atlas and a Node-capable host, configure `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, and `NODE_ENV=production`, then build and start with `npm run build && npm start`. The API serves `client/dist` when that build exists. Enable HTTPS and use managed persistent storage for attachments before production use.
+Public demo: https://launchboard-production.up.railway.app
+
+The demo runs on Railway with a MongoDB service. It includes a disposable account and sample launch tasks for evaluation. The deployment is configured with `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, and `NODE_ENV=production`; the API serves the built React application from `client/dist`.
+
+For another deployment, provision MongoDB Atlas and a Node-capable host, configure the same variables, then run `npm run build && npm start`. Enable HTTPS and use managed persistent storage for attachments before production use.
 
 ## Screenshots
 
-Add current screenshots of registration, the launch board, a populated workstream, and activity history before publishing the repository.
+![LaunchBoard login](docs/screenshots/launchboard-login.png)
+
+![LaunchBoard registration](docs/screenshots/launchboard-register.png)
+
+![LaunchBoard Kanban board](docs/screenshots/launchboard-board.png)
+
+![Public Railway demo](docs/screenshots/launchboard-public-demo.png)
 
 ## Code0 development notes
 
