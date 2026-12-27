@@ -81,3 +81,55 @@ h1 { margin: 0; font-size: 30px; }
   .task-card { align-items: flex-start; }
   .task-actions { flex-direction: column; align-items: stretch; }
 }
+
+.loading { min-height: 100vh; display:grid; place-items:center; color:#747f93; }
+.auth-page { min-height:100vh; display:grid; place-items:center; background:linear-gradient(135deg,#eef3ff,#f8f9fc); }
+.auth-card { width:min(420px,calc(100% - 32px)); background:white; border:1px solid #e5e9f0; border-radius:16px; padding:32px; box-shadow:0 20px 60px rgba(27,39,71,.10); }
+.auth-card h1 { margin:4px 0 22px; }
+.auth-brand { margin-bottom:32px; }
+.auth-card form { display:grid; gap:14px; }
+.auth-card label { display:grid; gap:7px; color:#59647a; font-size:13px; font-weight:700; }
+.auth-card input { height:44px; border:1px solid #dde3ec; border-radius:8px; padding:0 12px; }
+.auth-card form .button { margin-top:4px; }
+.text-button { border:0; background:transparent; color:#5574d8; font-weight:700; margin-top:16px; }
+.workspace-label { display:grid; gap:7px; color:#aeb8ca; font-size:12px; margin:0 8px 18px; }
+.workspace-label select { height:38px; border:1px solid #3a4661; border-radius:7px; background:#222d46; color:white; padding:0 8px; }
+.sidebar { display:flex; flex-direction:column; }
+.sidebar-bottom { margin-top:auto; display:flex; align-items:center; gap:8px; }
+.sidebar-bottom .avatar { width:38px; height:38px; font-size:12px; }
+.sidebar-bottom .text-button { color:#dfe5f2; margin:0; }
+.board-content { padding-bottom:20px; }
+.board-toolbar { display:grid; grid-template-columns:minmax(180px,1fr) repeat(3,150px); gap:8px; margin-bottom:16px; }
+.board-toolbar input,.board-toolbar select { height:40px; border:1px solid #dde3ec; border-radius:8px; background:white; padding:0 10px; }
+.board-layout { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:16px; }
+.kanban { display:grid; grid-template-columns:repeat(3,minmax(180px,1fr)); gap:12px; align-items:start; }
+.kanban-column { min-height:560px; background:#edf1f6; border-radius:10px; padding:10px; }
+.kanban-column header { display:flex; justify-content:space-between; align-items:center; height:38px; padding:0 4px; }
+.kanban-column h2 { font-size:14px; margin:0; }
+.kanban-column header span { display:grid; place-items:center; width:24px;height:24px;border-radius:50%;background:white;font-size:12px;color:#788298; }
+.kanban-card { background:white;border:1px solid #e3e7ed;border-radius:9px;padding:12px;margin-bottom:8px;box-shadow:0 2px 6px rgba(27,39,71,.04);cursor:grab; }
+.kanban-card:active { cursor:grabbing; }
+.card-top { display:flex;justify-content:space-between;align-items:center;margin-bottom:8px; }
+.card-top button { border:0;background:transparent;color:#9aa3b2;font-size:18px;line-height:1; }
+.kanban-card h3 { margin:0 0 6px;font-size:14px; }
+.kanban-card p { margin:0 0 10px;color:#7d8798;font-size:12px;line-height:1.45; }
+.kanban-card small { color:#8b94a4;font-size:11px; }
+.right-panel { display:grid; align-content:start; gap:12px; }
+.quick-add,.activity { background:white;border:1px solid #e5e9f0;border-radius:10px;padding:14px; }
+.quick-add h2,.activity h2 { margin:0 0 12px;font-size:16px; }
+.quick-add { display:grid;gap:8px; }
+.quick-add input,.quick-add textarea,.quick-add select { width:100%;border:1px solid #dde3ec;border-radius:7px;background:white;padding:9px; }
+.quick-add textarea { min-height:70px;resize:vertical; }
+.activity p { color:#7d8798;font-size:12px;border-bottom:1px solid #edf0f4;padding-bottom:8px; }
+.activity p strong { color:#3d4658; }
+.workstream { display:inline-block; margin-bottom:6px; color:#65718a; font-size:10px; text-transform:uppercase; letter-spacing:.05em; }
+.card-buttons { display:flex; align-items:center; gap:4px; }
+.card-buttons button:first-child { font-size:11px; }
+.card-status { width:100%;margin-top:8px;padding:5px;border:1px solid #e3e7ed;border-radius:6px;background:#fff;color:#65718a;font-size:11px; }
+.assignee,.attachment-link { display:block; margin-top:5px; }
+.attachment-link { color:#5574d8; font-size:11px; overflow-wrap:anywhere; }
+.pagination { display:flex; justify-content:center; align-items:center; gap:14px; padding:16px; color:#788298; font-size:13px; }
+.pagination .button { height:34px; }
+.pagination .button:disabled { opacity:.45; cursor:not-allowed; }
+@media (max-width:1100px){.board-layout{grid-template-columns:1fr}.right-panel{grid-template-columns:1fr 1fr}.kanban-column{min-height:420px}}
+@media (max-width:760px){.board-toolbar{grid-template-columns:1fr}.kanban{grid-template-columns:1fr}.kanban-column{min-height:180px}.right-panel{grid-template-columns:1fr}}

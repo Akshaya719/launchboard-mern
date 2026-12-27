@@ -2,6 +2,15 @@ const mongoose = require("mongoose");
 
 const taskSchema = new mongoose.Schema(
   {
+    workspace: { type: mongoose.Schema.Types.ObjectId, ref: "Workspace", required: true, index: true },
+    owner: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    assignee: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+    attachments: [{
+      name: String,
+      filename: String,
+      mimeType: String,
+      size: Number,
+    }],
     title: {
       type: String,
       required: [true, "Title is required"],
@@ -23,6 +32,11 @@ const taskSchema = new mongoose.Schema(
       type: String,
       enum: ["low", "medium", "high"],
       default: "medium",
+    },
+    workstream: {
+      type: String,
+      enum: ["engineering", "quality", "product", "marketing", "operations"],
+      default: "engineering",
     },
     dueDate: {
       type: Date,

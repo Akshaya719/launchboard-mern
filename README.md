@@ -1,46 +1,41 @@
-# TaskFlow
+# LaunchBoard
 
-TaskFlow is a full-stack task management application built with the MERN stack. It helps users capture tasks, assign priorities and due dates, filter their work, and move tasks through Todo, In Progress, and Done states.
+LaunchBoard is a release-readiness workspace for small product teams. It brings engineering, quality, product, marketing, and operations checklist items into a shared launch board so a team can see what is blocked, who owns it, and what remains before release.
 
-## Features
+## What it does
 
-- Create, edit, and delete tasks
-- Set task status and priority
-- Add descriptions and due dates
-- Search by title and filter by status or priority
-- Responsive dashboard with task counts
-- API validation and clear error responses
+- Email/password registration and login with signed, HTTP-only session cookies
+- Isolated workspaces with owner, admin, and member roles
+- Invite existing users to a workspace and assign tasks to its members
+- Drag-and-drop Kanban board with activity history
+- Workstream, priority, and due-date tracking
+- Search, workstream/priority filtering, sorting, and server-side pagination
+- CSV export with spreadsheet-formula escaping
+- Optional attachments (PNG, JPEG, PDF, or text; 5 MB maximum) with workspace access checks
+- Responsive React UI and centralized API validation/error handling
 
-## Technology
+## Stack and architecture
 
-- MongoDB and Mongoose
-- Express.js
-- React 19 and Vite
-- Node.js
-
-## Architecture
+- MongoDB with Mongoose models for users, workspaces, tasks, and activity
+- Express REST API with JWT authentication and workspace membership checks
+- React 19 + Vite frontend
+- Node.js 22+
 
 ```text
-client/
-  src/        React components, API client, and styles
-server/
-  src/
-    config/   MongoDB connection
-    models/   Mongoose task schema
-    routes/   Express REST endpoints
-    middleware/ centralized error handling
-  test/       API health and routing tests
+client/src/            React application, API client, responsive styles, UI tests
+server/src/config/     MongoDB connection
+server/src/middleware/ authentication and centralized error handling
+server/src/models/     User, Workspace, Task, and Activity schemas
+server/src/routes/     Auth, workspace, task, and activity endpoints
+server/test/           API tests and MongoDB-backed workflow test
+.github/workflows/     Continuous integration
+Dockerfile             Production image; Express serves the built React app
+docker-compose.yml     Local MongoDB + application services
 ```
 
-## Local setup
+## Run locally
 
-### Prerequisites
-
-- Node.js 18 or newer
-- npm
-- MongoDB running locally or a MongoDB Atlas connection string
-
-### Installation
+Prerequisites: Node.js 22+, npm, and MongoDB 7 running locally or in Atlas.
 
 ```bash
 npm install
@@ -48,66 +43,86 @@ npm --prefix client install
 cp .env.example .env
 ```
 
-Set `MONGODB_URI` in `.env`. For a local database, the example value is:
+Edit `.env`: set `MONGODB_URI` and replace `JWT_SECRET` with a unique random value of at least 32 characters. For a local MongoDB instance, the URI can be:
 
 ```text
-mongodb://127.0.0.1:27017/taskflow
+mongodb://127.0.0.1:27017/launchboard
 ```
 
-### Run
+Start the API and frontend:
 
 ```bash
 npm run dev
 ```
 
-- Frontend: http://localhost:5173
-- API: http://localhost:5000
+- Web app: http://localhost:5173
+- API health: http://localhost:5051/api/health
 
-Production frontend build:
+The first registered account gets its own workspace. To invite a teammate, they must first register; workspace owners and admins can then add their email from the board.
+
+## Docker
 
 ```bash
-npm run build
-npm start
+export JWT_SECRET="$(openssl rand -hex 32)"
+docker compose up --build
 ```
 
-## API endpoints
+Open http://localhost:5051. Docker Compose stores MongoDB data in its named `mongo-data` volume. The compose configuration is intended for local development/demo use; production should use managed MongoDB, HTTPS, a managed secret store, and a persistent object store for uploaded files.
+
+## API
+
+All task, workspace, and activity endpoints require a signed-in user. Task operations also require membership in the task's workspace.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/api/health` | Health check |
-| GET | `/api/tasks` | List and filter tasks |
-| POST | `/api/tasks` | Create a task |
-| GET | `/api/tasks/:id` | Get a task |
-| PUT | `/api/tasks/:id` | Update a task |
-| PATCH | `/api/tasks/:id/status` | Change task status |
-| DELETE | `/api/tasks/:id` | Delete a task |
+| POST | `/api/auth/register` | Register and create a starter workspace |
+| POST | `/api/auth/login` | Sign in |
+| POST | `/api/auth/logout` | Clear the session cookie |
+| GET | `/api/auth/me` | Current user |
+| GET / POST | `/api/workspaces` | List or create workspaces |
+| POST | `/api/workspaces/:id/members` | Add a workspace member (owner/admin) |
+| GET | `/api/tasks?workspace=...` | Search, filter, sort, and paginate |
+| POST | `/api/tasks` | Create a task (multipart form supports one attachment) |
+| GET / PUT / DELETE | `/api/tasks/:id` | Read, update, or remove a task |
+| PATCH | `/api/tasks/:id/status` | Move a task between board columns |
+| GET | `/api/tasks/export?workspace=...` | Download a workspace CSV |
+| GET | `/api/activity?workspace=...` | Read recent workspace activity |
 
-## Testing
+## Test and build
+
+Start MongoDB first; tests use a uniquely named temporary database and drop only that test database afterward.
 
 ```bash
 npm test
+npm run build
 ```
 
-The test suite verifies the health endpoint and unknown-route handling. Database workflows should be tested against a disposable MongoDB instance before deployment.
+CI runs the API/React tests and production build against a MongoDB service on pushes and pull requests.
 
-## Known limitations
+## Deployment and demo
 
-- The application does not include authentication or per-user task ownership.
-- MongoDB must be available when starting the API.
-- Confirmation dialogs are used for destructive delete actions.
+There is no public deployment or demo link yet. For a deployment, provision MongoDB Atlas and a Node-capable host, configure `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, and `NODE_ENV=production`, then build and start with `npm run build && npm start`. The API serves `client/dist` when that build exists. Enable HTTPS and use managed persistent storage for attachments before production use.
 
 ## Screenshots
 
-Add screenshots of the dashboard, task form, filters, and edit state here after running the application.
+Add current screenshots of registration, the launch board, a populated workstream, and activity history before publishing the repository.
 
-## AI development experience
+## Code0 development notes
 
-The Code0 VS Code extension was used to assist implementation planning, component development, API structure, MongoDB integration, debugging, and test setup.
+The Code0 VS Code extension is installed, and I opened the selected `frigga-assessment` VS Code window. VS Code's focus/input guard rejected the command-palette action before Code0 could be invoked, so I could not verify a successful Code0 interaction. This README does **not** claim Code0 generated or reviewed these changes.
 
-Specific activities:
+Before submitting, use Code0 in VS Code for at least three real activities, independently verify each result, and replace this note with the actual prompts, findings, verification, and outcome. Good bounded activities:
 
-1. Used Code0 to draft the React task dashboard and responsive layout; I verified all components, interactions, and responsive behavior in the browser.
-2. Used Code0 to outline Express routes and Mongoose validation; I inspected each endpoint and independently verified HTTP status codes and validation behavior.
-3. Used Code0 to identify and fix React state and form issues; I traced state transitions and reran the frontend build.
-4. Used Code0 to structure the MongoDB connection and environment configuration; I tested configuration against the local database requirement.
-5. Used Code0 to create focused Node API tests; I ran the suite and reviewed failures and route output manually.
+1. Ask Code0 to trace the authenticated task-create request from the React form to the Mongoose model; compare its trace with the routes and schema.
+2. Ask Code0 to review workspace authorization on task listing, status changes, and attachment downloads; verify any findings with tests.
+3. Ask Code0 to explain the MongoDB-backed workflow test and suggest an edge case; add and run a test only if the suggestion is valid.
+
+Do not present suggested activities as completed work. The submitted implementation and its tests should be reviewed and understood by the applicant.
+
+## Known limitations
+
+- Invitations only add users who have already registered; no email invitation delivery is configured.
+- The launch board is not a full release-management system: it does not model build pipelines, environments, approvals, or release artifacts.
+- Uploads are stored on the application filesystem; use durable object storage for a multi-instance deployment.
+- The app has no password reset, rate limiting, or audit retention controls.

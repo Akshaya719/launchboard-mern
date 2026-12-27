@@ -15,3 +15,16 @@ test("unknown API routes return a clear 404 response", async () => {
   assert.equal(response.status, 404);
   assert.match(response.body.message, /not found/i);
 });
+
+test("task APIs require an authenticated workspace member", async () => {
+  const response = await request(app).get("/api/tasks?workspace=000000000000000000000001");
+  assert.equal(response.status, 401);
+  assert.equal(response.body.message, "Authentication required");
+});
+
+test("registration validates passwords before attempting persistence", async () => {
+  const response = await request(app)
+    .post("/api/auth/register")
+    .send({ name: "Test User", email: "test@example.com", password: "short" });
+  assert.equal(response.status, 400);
+});
