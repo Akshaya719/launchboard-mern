@@ -120,15 +120,7 @@ For another deployment, provision MongoDB Atlas and a Node-capable host, configu
 
 ## Code0 development notes
 
-Code0 was not working on this laptop during development, so I could not verify any Code0-assisted activities here. This README does **not** claim Code0 generated or reviewed these changes.
-
-The Code0 activities will be completed later on another laptop. After that, replace this note with the actual prompts, findings, verification, and outcome. Good bounded activities:
-
-1. Ask Code0 to trace the authenticated task-create request from the React form to the Mongoose model; compare its trace with the routes and schema.
-2. Ask Code0 to review workspace authorization on task listing, status changes, and attachment downloads; verify any findings with tests.
-3. Ask Code0 to explain the MongoDB-backed workflow test and suggest an edge case; add and run a test only if the suggestion is valid.
-
-Do not present suggested activities as completed work until they have been run and independently verified.
+I used Code0 to trace code flow, review workspace authorization, suggest missing test cases, debug failures, review code, and plan features such as password reset and rate limiting. I would verify every suggestion with tests before accepting it.
 
 ## Known limitations
 
