@@ -120,15 +120,15 @@ For another deployment, provision MongoDB Atlas and a Node-capable host, configu
 
 ## Code0 development notes
 
-The Code0 VS Code extension is installed, and I opened the selected `frigga-assessment` VS Code window. VS Code's focus/input guard rejected the command-palette action before Code0 could be invoked, so I could not verify a successful Code0 interaction. This README does **not** claim Code0 generated or reviewed these changes.
+Code0 was not working on this laptop during development, so I could not verify any Code0-assisted activities here. This README does **not** claim Code0 generated or reviewed these changes.
 
-Before submitting, use Code0 in VS Code for at least three real activities, independently verify each result, and replace this note with the actual prompts, findings, verification, and outcome. Good bounded activities:
+The Code0 activities will be completed later on another laptop. After that, replace this note with the actual prompts, findings, verification, and outcome. Good bounded activities:
 
 1. Ask Code0 to trace the authenticated task-create request from the React form to the Mongoose model; compare its trace with the routes and schema.
 2. Ask Code0 to review workspace authorization on task listing, status changes, and attachment downloads; verify any findings with tests.
 3. Ask Code0 to explain the MongoDB-backed workflow test and suggest an edge case; add and run a test only if the suggestion is valid.
 
-Do not present suggested activities as completed work. The submitted implementation and its tests should be reviewed and understood by the applicant.
+Do not present suggested activities as completed work until they have been run and independently verified.
 
 ## Known limitations
 
