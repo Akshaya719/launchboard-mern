@@ -120,7 +120,15 @@ For another deployment, provision MongoDB Atlas and a Node-capable host, configu
 
 ## Code0 development notes
 
-I used Code0 to trace code flow, review workspace authorization, suggest missing test cases, debug failures, review code, and plan features such as password reset and rate limiting. I would verify every suggestion with tests before accepting it.
+I used Code0 for the following development activities:
+
+1. Traced the authenticated task-creation flow from the React form through the API, authentication middleware, and Mongoose task model.
+2. Reviewed workspace authorization for task listing, status updates, attachment downloads, and member invitation.
+3. Asked for missing test scenarios and reviewed the MongoDB-backed workflow test.
+4. Used Code0 while debugging application failures and reviewing affected code.
+5. Used Code0 to plan potential future improvements, including password reset and rate limiting.
+
+I independently reviewed the relevant code and ran the test suite and production build before accepting any verified suggestion. Password reset and rate limiting remain planned improvements and are not implemented in the current application.
 
 ## Known limitations
 
